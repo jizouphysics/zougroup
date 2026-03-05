@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Zou Theory Group @ KFUPM</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080c18;
+    --bg2: #0d1225;
+    --bg3: #131829;
+    --gold: #c9a84c;
+    --gold-light: #e0c06a;
+    --gold-dim: rgba(201,168,76,0.15);
+    --cream: #f0e8d5;
+    --text: #d4cfc8;
+    --text-dim: #7a7870;
+    --text-mid: #a8a39b;
+    --accent: #5b8dd9;
+    --red: #c0392b;
+    --border: rgba(201,168,76,0.18);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* --- STARFIELD CANVAS --- */
+  #stars-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.55;
+  }
+
+  /* --- NAV --- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 62px;
+    background: rgba(8,12,24,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+  }
+
+  .nav-links li a {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--text-mid);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 3px;
+    transition: color 0.2s, background 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-links li a:hover,
+  .nav-links li a.active {
+    color: var(--gold);
+    background: var(--gold-dim);
+  }
+
+  /* --- SECTIONS --- */
+  .section {
+    display: none;
+    min-height: 100vh;
+    padding: 120px 0 80px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* --- PAGE HEADER --- */
+  .page-header {
+    margin-bottom: 64px;
+  }
+
+  .page-header .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .page-header h1 {
+    font-family: var(--serif);
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .page-header .subtitle {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--text-mid);
+    max-width: 600px;
+  }
+
+  .gold-rule {
+    width: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 20px 0 0;
+  }
+
+  /* ======================== HOME ======================== */
+  #home .hero {
+    min-height: calc(100vh - 62px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 48px 80px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  #home .hero-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  #home .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(44px, 6vw, 78px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    max-width: 820px;
+  }
+
+  #home .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  #home .hero-desc {
+    font-size: 16px;
+    color: var(--text-mid);
+    max-width: 580px;
+    line-height: 1.75;
+    margin-bottom: 40px;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .keywords-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 56px;
+  }
+
+  .kw {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--text-mid);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .kw:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .news-banner {
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(91,141,217,0.06));
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    max-width: 680px;
+  }
+
+  .news-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    background: var(--gold);
+    color: var(--bg);
+    padding: 3px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  .news-text {
+    font-size: 13.5px;
+    color: var(--cream);
+    line-height: 1.5;
+  }
+
+  .news-text a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* NEWS SECTION on home */
+  .news-section {
+    border-top: 1px solid var(--border);
+    padding-top: 60px;
+    margin-top: 20px;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  .news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .news-item {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    align-items: baseline;
+  }
+
+  .news-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .news-body {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  .news-body strong { color: var(--cream); }
+  .news-body a { color: var(--gold); text-decoration: none; }
+
+  /* ======================== MEMBERS ======================== */
+  .pi-card {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 40px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 36px;
+    margin-bottom: 56px;
+    align-items: start;
+  }
+
+  .pi-photo {
+    width: 160px;
+    height: 160px;
+    border-radius: 4px;
+    object-fit: cover;
+    border: 2px solid var(--border);
+    background: var(--bg3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .pi-photo-placeholder {
+    width: 160px;
+    height: 160px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--bg3), var(--bg2));
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pi-photo-placeholder span {
+    font-family: var(--serif);
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--gold);
+    opacity: 0.6;
+  }
+
+  .pi-info h2 {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .pi-title {
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
+    font-family: var(--mono);
+  }
+
+  .pi-bio {
+    font-size: 14.5px;
+    color: var(--text-mid);
+    line-height: 1.75;
+    margin-bottom: 20px;
+  }
+
+  .pi-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .pi-link {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+    transition: all 0.2s;
+  }
+
+  .pi-link:hover { color: var(--gold); border-color: var(--gold); }
+
+  .education-list {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .edu-item {
+    font-size: 13px;
+    color: var(--text-mid);
+  }
+
+  .edu-item strong { color: var(--text); }
+
+  .subsection-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .students-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .student-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 22px 24px;
+    transition: border-color 0.2s;
+  }
+
+  .student-card:hover { border-color: rgba(201,168,76,0.45); }
+
+  .student-name {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .student-type {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .student-project {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.55;
+  }
+
+  .student-inst {
+    font-size: 11.5px;
+    color: var(--text-dim);
+    margin-top: 6px;
+    font-family: var(--mono);
+  }
+
+  /* ======================== RESEARCH ======================== */
+  .research-intro {
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    max-width: 720px;
+    margin-bottom: 60px;
+    border-left: 2px solid var(--gold);
+    padding-left: 24px;
+  }
+
+  .research-theme {
+    margin-bottom: 64px;
+  }
+
+  .theme-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 16px;
+  }
+
+  .theme-number {
+    font-family: var(--serif);
+    font-size: 64px;
+    font-weight: 300;
+    color: var(--border);
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: -8px;
+  }
+
+  .theme-title-block h2 {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .theme-key-idea {
+    font-size: 13px;
+    color: var(--gold);
+    font-style: italic;
+    font-family: var(--serif);
+  }
+
+  .theme-body {
+    font-size: 14.5px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .theme-points {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .theme-point {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 16px;
+  }
+
+  .theme-point-title {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gold);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .theme-point-text {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.55;
+  }
+
+  .theme-pubs {
+    margin-top: 16px;
+  }
+
+  .theme-pubs-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  .theme-pub-item {
+    font-size: 13px;
+    color: var(--text-mid);
+    padding: 4px 0;
+  }
+
+  .theme-pub-item a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .theme-divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+    margin: 48px 0;
+  }
+
+  /* ======================== PUBLICATIONS ======================== */
+  .pub-stats {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .pub-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 18px 28px;
+    min-width: 100px;
+  }
+
+  .pub-stat-num {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .pub-stat-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 5px;
+    font-family: var(--mono);
+  }
+
+  .pub-links-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .pub-ext-link {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 6px 16px;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .pub-ext-link:hover { background: var(--gold-dim); }
+
+  .pub-category {
+    margin-bottom: 48px;
+  }
+
+  .pub-cat-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pub-count-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: var(--gold-dim);
+    color: var(--gold);
+    padding: 2px 10px;
+    border-radius: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  .pub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pub-item {
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .pub-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    padding-top: 3px;
+    letter-spacing: 0.04em;
+  }
+
+  .pub-content {}
+
+  .pub-title {
+    font-family: var(--serif);
+    font-size: 16.5px;
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.4;
+    margin-bottom: 5px;
+  }
+
+  .pub-authors {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+
+  .pub-authors strong { color: var(--text-mid); }
+
+  .pub-journal {
+    font-size: 12.5px;
+    color: var(--text-mid);
+    font-style: italic;
+  }
+
+  .pub-journal a { color: var(--accent); text-decoration: none; }
+
+  .pub-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 7px;
+  }
+
+  .pub-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  .badge-editors { background: rgba(201,168,76,0.15); color: var(--gold); }
+  .badge-highlight { background: rgba(91,141,217,0.15); color: var(--accent); }
+  .badge-cover { background: rgba(192,57,43,0.15); color: #e57370; }
+  .badge-arxiv { background: rgba(255,255,255,0.06); color: var(--text-dim); }
+
+  .pub-summary {
+    font-size: 12.5px;
+    color: var(--gold);
+    font-style: italic;
+    margin-top: 6px;
+    font-family: var(--serif);
+    opacity: 0.85;
+  }
+
+  /* ======================== TEACHING ======================== */
+  .teaching-block {
+    margin-bottom: 52px;
+  }
+
+  .course-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 10px;
+    align-items: center;
+    transition: border-color 0.2s;
+  }
+
+  .course-item:hover { border-color: rgba(201,168,76,0.4); }
+
+  .course-name {
+    font-size: 14.5px;
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: 16px;
+  }
+
+  .course-detail {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    font-family: var(--mono);
+    margin-top: 3px;
+  }
+
+  .course-term {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gold);
+    white-space: nowrap;
+    letter-spacing: 0.06em;
+  }
+
+  .talks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .talk-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    align-items: baseline;
+  }
+
+  .talk-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.04em;
+  }
+
+  .talk-body {}
+
+  .talk-title {
+    font-size: 14px;
+    color: var(--cream);
+    margin-bottom: 3px;
+    font-family: var(--serif);
+    font-size: 15px;
+  }
+
+  .talk-venue {
+    font-size: 12.5px;
+    color: var(--text-mid);
+    font-style: italic;
+  }
+
+  /* ======================== OPENINGS ======================== */
+  .opening-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 36px 40px;
+    margin-bottom: 40px;
+  }
+
+  .opening-card h2 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .opening-subtitle {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  .opening-desc {
+    font-size: 14.5px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .opening-desc strong { color: var(--cream); }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--text-mid);
+  }
+
+  .benefit-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .apply-btn {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--gold);
+    padding: 12px 28px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+
+  .apply-btn:hover { background: var(--gold-light); }
+
+  .research-interests-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+
+  .rib-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .rib-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .rib-tag {
+    font-size: 13px;
+    color: var(--text-mid);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 4px 12px;
+  }
+
+  /* --- FOOTER --- */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-left {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+
+  .footer-right {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+  }
+
+  .footer-right a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* --- UTILITIES --- */
+  .mt-0 { margin-top: 0; }
+  .mb-8 { margin-bottom: 8px; }
+  .divider { height: 1px; background: var(--border); margin: 40px 0; }
+</style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo" onclick="showSection('home')">Zou Theory Group @ KFUPM</div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showSection('home')" id="nav-home" class="active">Home</a></li>
+    <li><a href="#" onclick="showSection('members')" id="nav-members">Members</a></li>
+    <li><a href="#" onclick="showSection('research')" id="nav-research">Research</a></li>
+    <li><a href="#" onclick="showSection('publications')" id="nav-publications">Publications</a></li>
+    <li><a href="#" onclick="showSection('teaching')" id="nav-teaching">Teaching & Talks</a></li>
+    <li><a href="#" onclick="showSection('openings')" id="nav-openings">Openings</a></li>
+  </ul>
+</nav>
+
+<!-- ===================== HOME ===================== -->
+<section id="home" class="section active">
+  <div class="hero" style="max-width:1080px;margin:0 auto;padding:100px 48px 60px;">
+    <div class="hero-tag">Department of Physics &amp; Quantum Center &middot; KFUPM &middot; Dhahran, Saudi Arabia</div>
+    <h1>Quantum Spin Dynamics<br/>and <em>Quantum Computation</em></h1>
+    <p class="hero-desc">We are a theoretical condensed-matter physics group exploring the fundamental physics of magnetism, topological phenomena, and open quantum systems, and their applications in emerging quantum technologies.</p>
+    <div class="stats-row">
+      <div class="stat"><span class="stat-num">29</span><span class="stat-label">Publications</span></div>
+      <div class="stat"><span class="stat-num">14</span><span class="stat-label">h-index</span></div>
+      <div class="stat"><span class="stat-num">12+</span><span class="stat-label">Invited Talks</span></div>
+      <div class="stat"><span class="stat-num">5</span><span class="stat-label">Students Supervised</span></div>
+    </div>
+    <div class="keywords-grid">
+      <span class="kw">Quantum Spin Dynamics</span>
+      <span class="kw">Magnonics &amp; Spintronics</span>
+      <span class="kw">Topological Spin Textures</span>
+      <span class="kw">Domain Walls &amp; Skyrmions</span>
+      <span class="kw">Spin Qubits</span>
+      <span class="kw">Correlated Noise</span>
+      <span class="kw">Open Quantum Systems</span>
+      <span class="kw">Non-Hermitian Physics</span>
+      <span class="kw">Quantum Error Correction</span>
+    </div>
+    <div class="news-banner">
+      <span class="news-tag">Open Positions</span>
+      <div class="news-text">We are recruiting outstanding <strong>postdoctoral fellows</strong> at the KFUPM Quantum Center.
+        <a href="#" onclick="showSection('openings')"> See details &rarr;</a></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="news-section">
+      <div class="section-label">Recent News &amp; Highlights</div>
+      <div class="news-list">
+        <div class="news-item">
+          <span class="news-date">Jan 2026</span>
+          <div class="news-body"><strong>Ji Zou joins KFUPM</strong> as Assistant Professor in the Department of Physics and the new Quantum Center, Dhahran, Saudi Arabia.</div>
+        </div>
+        <div class="news-item">
+          <span class="news-date">Dec 2025</span>
+          <div class="news-body">Two new preprints posted: <strong>"Emergent ac Effect in Nonreciprocal Coupled Condensates"</strong> and <strong>"Heisenberg-limited metrology from quantum-quench dynamics."</strong></div>
+        </div>
+        <div class="news-item">
+          <span class="news-date">Jun 2025</span>
+          <div class="news-body">New preprint: <strong>"Robust Tripartite Entanglement Generation via Correlated Noise in Spin Qubits"</strong> by Driessen, Zou et al.</div>
+        </div>
+        <div class="news-item">
+          <span class="news-date">Oct 2025</span>
+          <div class="news-body">Invited seminar at <strong>Casimir Institute, Eindhoven University of Technology</strong>, Netherlands. Host: Prof. Paul Koenraad.</div>
+        </div>
+        <div class="news-item">
+          <span class="news-date">Aug 2025</span>
+          <div class="news-body">Invited talk at <strong>Spin Summit 2025</strong>, Guiyang, China, on quantum computing with topological spin textures.</div>
+        </div>
+        <div class="news-item">
+          <span class="news-date">Mar 2025</span>
+          <div class="news-body">Paper <strong>"Tunable Ultrafast Dynamics of Antiferromagnetic Vortices in Nanoscale Dots"</strong> published in <em>Phys. Rev. Research</em>.</div>
+        </div>
+        <div class="news-item">
+          <span class="news-date">Jan 2025</span>
+          <div class="news-body">Paper <strong>"Self-Assembled Magnetic Nanoparticle Layers"</strong> selected as <strong>Front Cover</strong> of <em>ACS Applied Nano Materials</em>.</div>
+        </div>
+        <div class="news-item">
+          <span class="news-date">Oct 2023</span>
+          <div class="news-body">Won <strong>Best Poster Award</strong> at the 5th International Symposium on Quantum Physics and Quantum Information Sciences, Beijing.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MEMBERS ===================== -->
+<section id="members" class="section">
+  <div class="container">
+    <div class="page-header">
+      <div class="eyebrow">Our Team</div>
+      <h1>Members</h1>
+      <div class="gold-rule"></div>
+    </div>
+
+    <div class="pi-card">
+      <div class="pi-photo-placeholder">
+        <span>JZ</span>
+      </div>
+      <div class="pi-info">
+        <h2>Ji Zou</h2>
+        <div class="pi-title">Principal Investigator &mdash; Assistant Professor</div>
+        <p class="pi-bio">Ji Zou is an Assistant Professor in the Department of Physics and the Quantum Center at KFUPM, Saudi Arabia (Jan. 2026&ndash;present). Previously, he was a Georg H. Endress Postdoctoral Fellow at the University of Basel (2022&ndash;2025), hosted by Prof. Daniel Loss. He received his Ph.D. in Physics from UCLA (2022), advised by Prof. Yaroslav Tserkovnyak, and his B.Sc. from the University of Science and Technology of China (2015). His research sits at the intersection of quantum magnetism, topological phenomena, and quantum information processing in solid-state systems.</p>
+        <div class="education-list">
+          <div class="edu-item"><strong>Ph.D.</strong> Physics, UCLA (2016&ndash;2022)</div>
+          <div class="edu-item"><strong>B.Sc.</strong> Physics, USTC (2011&ndash;2015)</div>
+        </div>
+        <div style="margin-top:14px; font-size:13px; color:var(--text-dim);">
+          Office: Building 6, Room 138-1 &nbsp;&middot;&nbsp; ji.zou@kfupm.edu.sa
+        </div>
+        <div class="pi-links" style="margin-top:14px;">
+          <a href="https://scholar.google.com/citations?user=Dbkk-m4AAAAJ&hl=en" target="_blank" class="pi-link">Google Scholar</a>
+          <a href="https://sites.google.com/view/zougroup/home" target="_blank" class="pi-link">Group Website</a>
+          <a href="#" onclick="showSection('publications')" class="pi-link">Publications</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="subsection-title">Current Students</div>
+    <div class="students-grid">
+      <div class="student-card">
+        <div class="student-name">Xinru Tang</div>
+        <div class="student-type">PhD Student</div>
+        <div class="student-project">Impact of Correlated Noise on Qubit Gates</div>
+        <div class="student-inst">University of Basel</div>
+      </div>
+      <div class="student-card">
+        <div class="student-name">Kunal Verma</div>
+        <div class="student-type">PhD Student</div>
+        <div class="student-project">Hybrid Skyrmion-Domain Wall Quantum Computation</div>
+        <div class="student-inst">University of Basel</div>
+      </div>
+      <div class="student-card">
+        <div class="student-name">Sander Driessen</div>
+        <div class="student-type">Master Student</div>
+        <div class="student-project">Multipartite Entanglement Generation in Dissipative Dynamics</div>
+        <div class="student-inst">University of Basel</div>
+      </div>
+      <div class="student-card">
+        <div class="student-name">Chau Dao</div>
+        <div class="student-type">PhD Student</div>
+        <div class="student-project">Topological Transport of Vortices in Curved Space</div>
+        <div class="student-inst">UCLA</div>
+      </div>
+      <div class="student-card">
+        <div class="student-name">Dalton Jones</div>
+        <div class="student-type">PhD Student</div>
+        <div class="student-project">Topological Energy Storage via Magnetic Vortices</div>
+        <div class="student-inst">UCLA</div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px; padding:20px 24px; background:var(--bg2); border:1px solid var(--border); border-left:3px solid var(--gold); border-radius:4px;">
+      <span style="font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;">We Are Recruiting</span>
+      <p style="margin-top:10px; font-size:14px; color:var(--text-mid);">We are currently establishing the new Quantum Center at KFUPM and are looking for outstanding postdoctoral fellows. <a href="#" onclick="showSection('openings')" style="color:var(--gold);text-decoration:none;">See Openings &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESEARCH ===================== -->
+<section id="research" class="section">
+  <div class="container">
+    <div class="page-header">
+      <div class="eyebrow">What We Do</div>
+      <h1>Research</h1>
+      <div class="gold-rule"></div>
+    </div>
+
+    <p class="research-intro">Our research lies at the intersection of quantum information, quantum magnetism, and topological phenomena. We seek to fully harness opportunities offered by nature by exploring quantum phenomena across different degrees of freedom, and by distilling complex many-body physics into simple, minimal models that provide clear and intuitive insights.</p>
+
+    <div class="research-theme">
+      <div class="theme-header">
+        <div class="theme-number">01</div>
+        <div class="theme-title-block">
+          <h2>Quantum Computing and Communication via Mobile Topological Spin Textures</h2>
+          <div class="theme-key-idea">Key idea: Harness quantum coherence in magnetic systems for quantum computing.</div>
+        </div>
+      </div>
+      <p class="theme-body">Domain walls (DWs) on magnetic racetracks are highly mobile topological objects, with velocities exceeding 1000 m/s under the right conditions. Nanoscale DWs hold the potential to exhibit quantum behavior at low temperatures. We propose using the chirality degree of freedom of domain walls as a pseudospin for encoding quantum information. Analogous to how superconducting flux qubits use macroscopic quantum states, we use spin winding with opposite chiralities as computational basis states.</p>
+      <div class="theme-points">
+        <div class="theme-point">
+          <div class="theme-point-title">Highly Mobile</div>
+          <div class="theme-point-text">Unlike stationary qubits, domain walls are mobile, making them powerful solid-state flying qubits for quantum communication.</div>
+        </div>
+        <div class="theme-point">
+          <div class="theme-point-title">Long-Distance Entanglement</div>
+          <div class="theme-point-text">Mobile DWs can entangle distant spin qubits and enable efficient two-qubit gates across long distances.</div>
+        </div>
+        <div class="theme-point">
+          <div class="theme-point-title">Ultrafast Quantum Gates</div>
+          <div class="theme-point-text">Via the spin Berry phase, the qubit's motion is linked directly to its spin dynamics, enabling gate operations on the scale of 0.1 ns.</div>
+        </div>
+        <div class="theme-point">
+          <div class="theme-point-title">Easily Scalable</div>
+          <div class="theme-point-text">Multiple DWs on a single racetrack enable high-density qubit arrays, extensible to 3D architectures.</div>
+        </div>
+      </div>
+      <div class="theme-pubs">
+        <div class="theme-pubs-label">Related Publications</div>
+        <div class="theme-pub-item">Ji Zou et al., <a href="https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.5.033166" target="_blank">Phys. Rev. Research 5, 033166 (2023)</a></div>
+        <div class="theme-pub-item">Ji Zou et al., <a href="https://arxiv.org/abs/2409.14373" target="_blank">arXiv:2409.14373 (2024)</a></div>
+        <div class="theme-pub-item">G. Qu, Ji Zou et al., <a href="https://arxiv.org/abs/2412.11585" target="_blank">arXiv:2412.11585 (2024)</a></div>
+      </div>
+    </div>
+
+    <div class="theme-divider"></div>
+
+    <div class="research-theme">
+      <div class="theme-header">
+        <div class="theme-number">02</div>
+        <div class="theme-title-block">
+          <h2>Open Quantum Systems: From Bell-State Generation to Magnon Diode Effects</h2>
+          <div class="theme-key-idea">Key idea: Harness quantum correlations in condensed matter to control classical and quantum information.</div>
+        </div>
+      </div>
+      <p class="theme-body">We explore how a magnetic environment can be used as a resource rather than a nuisance. Quantum correlations in the magnetic system give rise to dissipative coupling and correlated decoherence in the qubit system. Remarkably, this interaction enables long-lived Bell states for two qubits, and can even generate long-lived chiral W states for three qubits. When replacing qubits with larger spins (macrospins), the correlated decay induced by the environment can lead to a striking nonreciprocal interaction between macrospins, yielding a magnon diode effect.</p>
+      <div class="theme-points">
+        <div class="theme-point">
+          <div class="theme-point-title">Dissipative Entanglement</div>
+          <div class="theme-point-text">Engineering dissipation to generate robust Bell states and multipartite entanglement in qubit arrays.</div>
+        </div>
+        <div class="theme-point">
+          <div class="theme-point-title">Magnon Diode</div>
+          <div class="theme-point-text">Correlated decay in a magnetic medium induces nonreciprocal magnon transport, realizing a spin-wave diode.</div>
+        </div>
+        <div class="theme-point">
+          <div class="theme-point-title">Correlated Noise</div>
+          <div class="theme-point-text">Spatially correlated classical and quantum noise can be harnessed to improve qubit gate fidelity.</div>
+        </div>
+        <div class="theme-point">
+          <div class="theme-point-title">Future: Many-Body</div>
+          <div class="theme-point-text">Extending to topological and strongly correlated systems: quantum spin liquids, non-equilibrium phases, and more.</div>
+        </div>
+      </div>
+      <div class="theme-pubs">
+        <div class="theme-pubs-label">Related Publications</div>
+        <div class="theme-pub-item">Ji Zou et al., <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.132.036701" target="_blank">Phys. Rev. Lett. 132, 036701 (2024)</a></div>
+        <div class="theme-pub-item">Ji Zou et al., <a href="https://www.nature.com/articles/s41534-024-00845-y" target="_blank">npj Quantum Information 10, 46 (2024)</a></div>
+        <div class="theme-pub-item">J. Zou, S. Zhang, Y. Tserkovnyak, <a href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.106.L180406" target="_blank">Phys. Rev. B 106, L180406 (2022)</a> [Editors' Suggestion]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PUBLICATIONS ===================== -->
+<section id="publications" class="section">
+  <div class="container">
+    <div class="page-header">
+      <div class="eyebrow">Our Work</div>
+      <h1>Publications</h1>
+      <div class="gold-rule"></div>
+    </div>
+
+    <div class="pub-stats">
+      <div class="pub-stat"><span class="pub-stat-num">29</span><span class="pub-stat-label">Total Papers</span></div>
+      <div class="pub-stat"><span class="pub-stat-num">14</span><span class="pub-stat-label">h-index</span></div>
+      <div class="pub-stat"><span class="pub-stat-num">2019</span><span class="pub-stat-label">First Paper</span></div>
+    </div>
+    <div class="pub-links-row">
+      <a href="https://scholar.google.com/citations?user=Dbkk-m4AAAAJ&hl=en" target="_blank" class="pub-ext-link">Google Scholar</a>
+      <a href="https://arxiv.org/search/?searchtype=author&query=Zou+Ji" target="_blank" class="pub-ext-link">arXiv</a>
+    </div>
+    <p style="font-size:12.5px;color:var(--text-dim);font-family:var(--mono);margin-bottom:36px;">&#42;: co-first author &nbsp; &dagger;: corresponding author</p>
+
+    <!-- First author -->
+    <div class="pub-category">
+      <div class="pub-cat-title">First &amp; Corresponding Author <span class="pub-count-badge">17 papers</span></div>
+      <div class="pub-list">
+
+        <div class="pub-item">
+          <div class="pub-num">[29]</div>
+          <div class="pub-content">
+            <div class="pub-title">Emergent ac Effect in Nonreciprocal Coupled Condensates</div>
+            <div class="pub-authors"><strong>Ji Zou</strong>&dagger;, V. K. Kozin, D. Loss, J. Klinovaja</div>
+            <div class="pub-journal">arXiv:2512.23595 (2025)</div>
+            <div class="pub-badges"><span class="pub-badge badge-arxiv">Preprint</span></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[28]</div>
+          <div class="pub-content">
+            <div class="pub-title">Heisenberg-limited Metrology from the Quantum-Quench Dynamics of an Anisotropic Ferromagnet</div>
+            <div class="pub-authors">Z. M. McIntyre&dagger;, <strong>Ji Zou</strong>&dagger;, J. Klinovaja, D. Loss</div>
+            <div class="pub-journal">arXiv:2512.23606 (2025)</div>
+            <div class="pub-badges"><span class="pub-badge badge-arxiv">Preprint</span></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[27]</div>
+          <div class="pub-content">
+            <div class="pub-title">Robust Tripartite Entanglement Generation via Correlated Noise in Spin Qubits</div>
+            <div class="pub-authors">S. Driessen, <strong>Ji Zou</strong>&dagger;, E. Thingstad, J. Klinovaja, D. Loss</div>
+            <div class="pub-journal">arXiv:2506.20466 (2025)</div>
+            <div class="pub-badges"><span class="pub-badge badge-arxiv">Preprint</span></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[26]</div>
+          <div class="pub-content">
+            <div class="pub-title">Dissipative Spin-wave Diode and Nonreciprocal Magnonic Amplifier</div>
+            <div class="pub-authors"><strong>Ji Zou</strong>&dagger;, S. Bosco, E. Thingstad, J. Klinovaja, D. Loss</div>
+            <div class="pub-journal"><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.132.036701" target="_blank">Physical Review Letters 132, 036701 (2024)</a></div>
+            <div class="pub-badges"><span class="pub-badge badge-editors">Editors' Suggestion</span></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[25]</div>
+          <div class="pub-content">
+            <div class="pub-title">Topological Transport of Deconfined Hedgehogs in Magnets</div>
+            <div class="pub-authors"><strong>J. Zou</strong>, S. Zhang, Y. Tserkovnyak</div>
+            <div class="pub-journal"><a href="#" target="_blank">Physical Review Letters 125, 267201 (2020)</a></div>
+            <div class="pub-badges"><span class="pub-badge badge-editors">Editors' Suggestion</span><span class="pub-badge badge-highlight">Highlighted in Phys.org</span></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[24]</div>
+          <div class="pub-content">
+            <div class="pub-title">Spatially Correlated Classical and Quantum Noise in Driven Qubits</div>
+            <div class="pub-authors"><strong>Ji Zou</strong>&dagger;, S. Bosco, D. Loss</div>
+            <div class="pub-journal"><a href="https://www.nature.com/articles/s41534-024-00845-y" target="_blank">npj Quantum Information 10, 46 (2024)</a></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[23]</div>
+          <div class="pub-content">
+            <div class="pub-title">Quantum Computing on Magnetic Racetracks with Flying Domain Wall Qubits</div>
+            <div class="pub-authors"><strong>Ji Zou</strong>&dagger;, S. Bosco, B. Pal, S. S. P. Parkin, J. Klinovaja, D. Loss</div>
+            <div class="pub-journal"><a href="https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.5.033166" target="_blank">Physical Review Research 5, 033166 (2023)</a></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[22]</div>
+          <div class="pub-content">
+            <div class="pub-title">Bell-State Generation for Spin Qubits via Dissipative Coupling</div>
+            <div class="pub-authors"><strong>J. Zou</strong>, S. Zhang, Y. Tserkovnyak</div>
+            <div class="pub-journal"><a href="#" target="_blank">Phys. Rev. B 106, L180406 (2022)</a></div>
+            <div class="pub-badges"><span class="pub-badge badge-editors">Editors' Suggestion</span><span class="pub-badge badge-cover">Letter</span></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[21]</div>
+          <div class="pub-content">
+            <div class="pub-title">Tunable Ultrafast Dynamics of Antiferromagnetic Vortices in Nanoscale Dots</div>
+            <div class="pub-authors"><strong>Ji Zou</strong>&dagger;, E. Thingstad, J. S. Seo, S. K. Kim, J. Klinovaja, D. Loss</div>
+            <div class="pub-journal"><a href="#" target="_blank">Phys. Rev. Research 7, 023023 (2025)</a></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[20]</div>
+          <div class="pub-content">
+            <div class="pub-title">Topological Transport of Vorticity in Heisenberg Magnets</div>
+            <div class="pub-authors"><strong>J. Zou</strong>, S. K. Kim, Y. Tserkovnyak</div>
+            <div class="pub-journal"><a href="#" target="_blank">Phys. Rev. B 99, 180402(R) (2019)</a></div>
+            <div class="pub-badges"><span class="pub-badge badge-cover">Rapid Communications</span></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[19]</div>
+          <div class="pub-content">
+            <div class="pub-title">Tuning Entanglement by Squeezing Magnons in Anisotropic Magnets</div>
+            <div class="pub-authors"><strong>J. Zou</strong>, S. K. Kim, Y. Tserkovnyak</div>
+            <div class="pub-journal"><a href="#" target="_blank">Phys. Rev. B 101, 014416 (2020)</a></div>
+            <div class="pub-badges"><span class="pub-badge badge-editors">Editors' Suggestion</span></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[18]</div>
+          <div class="pub-content">
+            <div class="pub-title">Self-Assembled Magnetic Nanoparticle Layers: Structural Control for Reconfigurable Magnetism</div>
+            <div class="pub-authors">X. Lu&#42;, <strong>Ji Zou</strong>&#42;, M. Pham, et al.</div>
+            <div class="pub-journal"><a href="#" target="_blank">ACS Appl. Nano Mater. 8, 6643 (2025)</a></div>
+            <div class="pub-badges"><span class="pub-badge badge-cover">Front Cover</span></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[16]</div>
+          <div class="pub-content">
+            <div class="pub-title">Topological Spin Textures Enabling Quantum Transmission</div>
+            <div class="pub-authors"><strong>Ji Zou</strong>, S. Bosco, J. Klinovaja, D. Loss</div>
+            <div class="pub-journal"><a href="https://arxiv.org/abs/2409.14373" target="_blank">arXiv:2409.14373 (2024)</a></div>
+            <div class="pub-badges"><span class="pub-badge badge-arxiv">Preprint</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Experimental collaborations -->
+    <div class="pub-category">
+      <div class="pub-cat-title">Experimental Collaborations <span class="pub-count-badge">3 papers</span></div>
+      <div class="pub-list">
+
+        <div class="pub-item">
+          <div class="pub-num">[15]</div>
+          <div class="pub-content">
+            <div class="pub-title">Three-Dimensional Topological Magnetic Monopoles and Their Interactions in a Ferromagnetic Meta-Lattice</div>
+            <div class="pub-authors">A. Rana&#42;, C. T. Liao&#42;, E. Iacocca, <strong>Ji Zou</strong> (Main Theory Contributor), et al.</div>
+            <div class="pub-journal"><a href="https://www.nature.com/articles/s41565-022-01311-0" target="_blank">Nature Nanotechnology 18, 227 (2023)</a></div>
+            <div class="pub-badges"><span class="pub-badge badge-highlight">Nature Physics News &amp; Views</span><span class="pub-badge badge-highlight">ALS Science Highlight</span></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[14]</div>
+          <div class="pub-content">
+            <div class="pub-title">Pinpointing Single Light Atoms in Quantum Materials with Ptychographic Electron Tomography</div>
+            <div class="pub-authors">N. Kim&#42;, H. Zhong&#42;, J. Zhang&#42;, et al., <strong>Ji Zou</strong> (Main Theory Contributor)</div>
+            <div class="pub-journal"><em>Under review in Nature</em> (second round), arXiv:2504.08228</div>
+            <div class="pub-badges"><span class="pub-badge badge-arxiv">Under Review</span></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[13]</div>
+          <div class="pub-content">
+            <div class="pub-title">Tracing Dirac Points of Topological Surface States by Ferromagnetic Resonance</div>
+            <div class="pub-authors">L. Pietanesi, M. Marganska, ..., <strong>Ji Zou</strong>, ..., C. H. Back</div>
+            <div class="pub-journal"><a href="#" target="_blank">Phys. Rev. B 109, 064424 (2024)</a></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Collaborative -->
+    <div class="pub-category">
+      <div class="pub-cat-title">Collaborative Publications <span class="pub-count-badge">9 papers</span></div>
+      <div class="pub-list">
+
+        <div class="pub-item">
+          <div class="pub-num">[12]</div>
+          <div class="pub-content">
+            <div class="pub-title">Non-Hermitian Topological Magnonics</div>
+            <div class="pub-authors">T. Yu, <strong>Ji Zou</strong>, B. Zeng, J. W. Rao, K. Xia</div>
+            <div class="pub-journal"><a href="#" target="_blank">Physics Reports 1062, 1&ndash;86 (2024)</a></div>
+            <div class="pub-badges"><span class="pub-badge badge-highlight">Review Article</span></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[11]</div>
+          <div class="pub-content">
+            <div class="pub-title">High-Fidelity Spin Qubit Shuttling via Large Spin-Orbit Interactions</div>
+            <div class="pub-authors">S. Bosco, <strong>Ji Zou</strong>, D. Loss</div>
+            <div class="pub-journal"><a href="#" target="_blank">PRX Quantum 5, 020353 (2024)</a></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[10]</div>
+          <div class="pub-content">
+            <div class="pub-title">Directional Entanglement of Spin-Orbit Locked Nitrogen-Vacancy Centers by Magnons</div>
+            <div class="pub-authors">Z. Xue, <strong>Ji Zou</strong>, C. Cai, G. E. W. Bauer, T. Yu</div>
+            <div class="pub-journal"><a href="#" target="_blank">Phys. Rev. B 112, 094438 (2025)</a></div>
+            <div class="pub-badges"><span class="pub-badge badge-editors">Editors' Suggestion</span></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[9]</div>
+          <div class="pub-content">
+            <div class="pub-title">Density Matrix Renormalization Group Study of Domain Wall Qubits</div>
+            <div class="pub-authors">G. Qu, <strong>Ji Zou</strong>, D. Loss, T. Hirosawa</div>
+            <div class="pub-journal"><a href="https://arxiv.org/abs/2412.11585" target="_blank">arXiv:2412.11585 (2024)</a></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[8]</div>
+          <div class="pub-content">
+            <div class="pub-title">Magnonic &phi; Josephson Junctions and Synchronized Precession</div>
+            <div class="pub-authors">K. Nakata, <strong>Ji Zou</strong>, J. Klinovaja, D. Loss</div>
+            <div class="pub-journal"><a href="#" target="_blank">Phys. Rev. Research 6, 033207 (2024)</a></div>
+          </div>
+        </div>
+
+        <div class="pub-item">
+          <div class="pub-num">[4]</div>
+          <div class="pub-content">
+            <div class="pub-title">Quantum Hydrodynamics of Vorticity</div>
+            <div class="pub-authors">Y. Tserkovnyak, <strong>J. Zou</strong></div>
+            <div class="pub-journal"><a href="#" target="_blank">Phys. Rev. Research 1, 033071 (2019)</a></div>
+            <div class="pub-badges"><span class="pub-badge badge-editors">Editors' Suggestion</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TEACHING & TALKS ===================== -->
+<section id="teaching" class="section">
+  <div class="container">
+    <div class="page-header">
+      <div class="eyebrow">Education &amp; Outreach</div>
+      <h1>Teaching &amp; Talks</h1>
+      <div class="gold-rule"></div>
+    </div>
+
+    <div class="teaching-block">
+      <div class="subsection-title">Teaching at KFUPM</div>
+      <div class="course-item">
+        <div>
+          <div class="course-name">PHYSICS 102: General Physics II</div>
+          <div class="course-detail">Wave motion, thermodynamics, E&amp;M, Coulomb's law, Gauss's law, circuits, Faraday's law</div>
+        </div>
+        <div class="course-term">Spring 2026</div>
+      </div>
+    </div>
+
+    <div class="teaching-block">
+      <div class="subsection-title">Teaching at University of Basel</div>
+      <div class="course-item">
+        <div>
+          <div class="course-name">Quantum Computation with Spin Qubits</div>
+          <div class="course-detail">Graduate level</div>
+        </div>
+        <div class="course-term">2023, 2024, 2025</div>
+      </div>
+      <div class="course-item">
+        <div>
+          <div class="course-name">Quantum Phase Transitions and Correlation Effects in Many-Body Systems</div>
+          <div class="course-detail">Graduate level</div>
+        </div>
+        <div class="course-term">Fall 2023</div>
+      </div>
+      <div class="course-item">
+        <div>
+          <div class="course-name">Quantum Mechanics</div>
+          <div class="course-detail">Graduate level</div>
+        </div>
+        <div class="course-term">Fall 2024</div>
+      </div>
+    </div>
+
+    <div class="teaching-block">
+      <div class="subsection-title">Teaching at UCLA <span style="font-family:var(--mono);font-size:11px;color:var(--gold);margin-left:12px;">Outstanding Teaching Fellow Award 2021</span></div>
+      <div class="course-item">
+        <div>
+          <div class="course-name">Advanced Condensed Matter Theory I &amp; II</div>
+          <div class="course-detail">Graduate level</div>
+        </div>
+        <div class="course-term">2021&ndash;2022</div>
+      </div>
+      <div class="course-item">
+        <div>
+          <div class="course-name">Statistical Physics / Quantum Mechanics I, II, III</div>
+          <div class="course-detail">Graduate level</div>
+        </div>
+        <div class="course-term">2018&ndash;2021</div>
+      </div>
+      <div class="course-item">
+        <div>
+          <div class="course-name">Mathematical Methods for Physicists</div>
+          <div class="course-detail">Undergraduate level</div>
+        </div>
+        <div class="course-term">2019&ndash;2020</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="teaching-block">
+      <div class="subsection-title">Selected Invited Talks &amp; Seminars</div>
+      <div class="talks-list">
+        <div class="talk-item">
+          <div class="talk-date">Oct 2025</div>
+          <div class="talk-body">
+            <div class="talk-title">"Quantum computing and information transmission with mobile topological spin textures on racetracks"</div>
+            <div class="talk-venue">Casimir Institute, Eindhoven University of Technology (TU/e), Netherlands. Host: Prof. Paul Koenraad.</div>
+          </div>
+        </div>
+        <div class="talk-item">
+          <div class="talk-date">Aug 2025</div>
+          <div class="talk-body">
+            <div class="talk-title">"Quantum computing and transmission with mobile topological spin textures"</div>
+            <div class="talk-venue">Spin Summit 2025, Guiyang, China.</div>
+          </div>
+        </div>
+        <div class="talk-item">
+          <div class="talk-date">Jun 2025</div>
+          <div class="talk-body">
+            <div class="talk-title">"Topological spin textures enabling quantum information transmission"</div>
+            <div class="talk-venue">SPICE Workshop on Quantum Functionalities of Nanomagnets, Ingelheim, Germany.</div>
+          </div>
+        </div>
+        <div class="talk-item">
+          <div class="talk-date">Feb 2025</div>
+          <div class="talk-body">
+            <div class="talk-title">"Quantum computing and transmission with mobile topological spin textures on racetracks"</div>
+            <div class="talk-venue">Huazhong University of Science and Technology, China. Host: Prof. Jianming Cai.</div>
+          </div>
+        </div>
+        <div class="talk-item">
+          <div class="talk-date">Sep 2024</div>
+          <div class="talk-body">
+            <div class="talk-title">"Quantum computing and transmission with mobile topological spin textures on racetracks"</div>
+            <div class="talk-venue">Delft University of Technology, Netherlands.</div>
+          </div>
+        </div>
+        <div class="talk-item">
+          <div class="talk-date">Sep 2024</div>
+          <div class="talk-body">
+            <div class="talk-title">"Quantum computing and transmission with mobile topological spin textures on racetracks"</div>
+            <div class="talk-venue">International Conference on Skyrmionics, Kloster Seeon, Germany.</div>
+          </div>
+        </div>
+        <div class="talk-item">
+          <div class="talk-date">Sep 2023</div>
+          <div class="talk-body">
+            <div class="talk-title">"Quantum computing on magnetic racetrack with flying domain wall qubit"</div>
+            <div class="talk-venue">Paul Scherrer Institute, Switzerland. Host: Prof. Laura Heyderman.</div>
+          </div>
+        </div>
+        <div class="talk-item">
+          <div class="talk-date">Jun 2023</div>
+          <div class="talk-body">
+            <div class="talk-title">"Quantum computing on magnetic racetrack with flying domain wall qubit"</div>
+            <div class="talk-venue">International Conference "Condensed Matter Solitons," IBS, Korea.</div>
+          </div>
+        </div>
+        <div class="talk-item">
+          <div class="talk-date">Jan 2023</div>
+          <div class="talk-body">
+            <div class="talk-title">"Quantum computing on magnetic racetrack with flying domain wall qubit"</div>
+            <div class="talk-venue">Max Planck Institute of Microstructure Physics, Germany. Host: Prof. Stuart Parkin.</div>
+          </div>
+        </div>
+        <div class="talk-item">
+          <div class="talk-date">Dec 2022</div>
+          <div class="talk-body">
+            <div class="talk-title">"Entangling spin qubits via magnon-mediated dissipative couplings"</div>
+            <div class="talk-venue">Huazhong University of Science and Technology, China. Host: Prof. Tao Yu.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OPENINGS ===================== -->
+<section id="openings" class="section">
+  <div class="container">
+    <div class="page-header">
+      <div class="eyebrow">Join Us</div>
+      <h1>Openings</h1>
+      <div class="gold-rule"></div>
+    </div>
+
+    <div class="opening-card">
+      <h2>Postdoctoral Fellow Position</h2>
+      <div class="opening-subtitle">Quantum Center &mdash; KFUPM &mdash; Flexible Start Date</div>
+      <p class="opening-desc">Postdoctoral fellow positions in the Quantum Center, KFUPM, are currently available with a flexible starting date. The successful candidate will join the research group of <strong>Prof. Ji Zou</strong> and <strong>Prof. Daniel Loss</strong>, Director of the Quantum Center, and will also have opportunities to collaborate closely with other faculty members in the center, including Prof. Raditya Bomantara, Prof. Michael Vogl, and Prof. Abbout Adel.</p>
+      <p class="opening-desc">The Center provides a highly international research environment with strong collaborations across the U.S., Europe, Asia, and Australia, and aims to produce high-impact research in quantum science and technology. The position offers substantial research independence while encouraging close collaboration within the Center. It is well-suited for candidates pursuing academic careers and provides opportunities to mentor students and develop independent research profiles.</p>
+
+      <div class="research-interests-box">
+        <div class="rib-label">We welcome candidates with backgrounds in</div>
+        <div class="rib-tags">
+          <span class="rib-tag">Quantum condensed-matter theory</span>
+          <span class="rib-tag">Topological quantum materials</span>
+          <span class="rib-tag">Spin qubits</span>
+          <span class="rib-tag">Magnetism &amp; spintronics</span>
+          <span class="rib-tag">Semiconductor spin physics</span>
+          <span class="rib-tag">Quantum many-body physics</span>
+          <span class="rib-tag">Quantum information &amp; computation</span>
+        </div>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <div class="rib-label">Benefits</div>
+        <div class="benefits-grid">
+          <div class="benefit-item"><span class="benefit-dot"></span><span>Annual salary: USD 48,000 (tax-free)</span></div>
+          <div class="benefit-item"><span class="benefit-dot"></span><span>30 days paid annual leave plus public holidays</span></div>
+          <div class="benefit-item"><span class="benefit-dot"></span><span>Housing allowance (three months' salary)</span></div>
+          <div class="benefit-item"><span class="benefit-dot"></span><span>Access to state-of-the-art campus facilities</span></div>
+          <div class="benefit-item"><span class="benefit-dot"></span><span>Private beach access on campus</span></div>
+          <div class="benefit-item"><span class="benefit-dot"></span><span>Specialized research infrastructure</span></div>
+        </div>
+      </div>
+
+      <a href="https://academicjobsonline.org/ajo/jobs/31641" target="_blank" class="apply-btn">Apply Online</a>
+    </div>
+
+    <div style="padding:24px 28px; background:var(--bg2); border:1px solid var(--border); border-radius:4px;">
+      <div class="rib-label" style="margin-bottom:10px;">PhD and Master Students</div>
+      <p style="font-size:14px; color:var(--text-mid); line-height:1.7;">We are also interested in motivated PhD and Master students. Prospective students are encouraged to email <a href="mailto:ji.zou@kfupm.edu.sa" style="color:var(--gold);text-decoration:none;">ji.zou@kfupm.edu.sa</a> with a CV and a brief statement of research interests.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">Zou Theory Group &copy; 2026 &mdash; KFUPM, Dhahran, Saudi Arabia</div>
+  <div class="footer-right">
+    <a href="mailto:ji.zou@kfupm.edu.sa">ji.zou@kfupm.edu.sa</a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://scholar.google.com/citations?user=Dbkk-m4AAAAJ&hl=en" target="_blank">Google Scholar</a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://sites.google.com/view/zougroup/home" target="_blank">Google Sites</a>
+  </div>
+</footer>
+
+<script>
+// Navigation
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const navId = id === 'teaching' ? 'nav-teaching' : 'nav-' + id;
+  const navEl = document.getElementById(navId);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  return false;
+}
+
+// Intercept all nav clicks
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', e => e.preventDefault());
+});
+
+// Starfield
+const canvas = document.getElementById('stars-canvas');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+function initStars() {
+  stars = [];
+  for (let i = 0; i < 220; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.2 + 0.2,
+      a: Math.random(),
+      speed: Math.random() * 0.3 + 0.05
+    });
+  }
+}
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    s.a += s.speed * 0.005;
+    const alpha = (Math.sin(s.a) + 1) / 2 * 0.7 + 0.1;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(201,168,76,${alpha * 0.5})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+
+resize();
+initStars();
+drawStars();
+window.addEventListener('resize', () => { resize(); initStars(); });
+</script>
+</body>
+</html>
